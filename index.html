@@ -49,16 +49,56 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 @keyframes up{to{transform:none}}
 
 /* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .5s,backdrop-filter .5s,padding .5s;padding:1.6rem 0}
-.nav.scrolled{background:rgba(245,240,231,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.9rem 0;border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:.7rem;font-family:"Fraunces",serif;font-size:1.25rem;letter-spacing:.18em}
-.logo svg{width:30px;height:30px}
-.logo small{display:block;font-family:"Manrope";font-size:.7rem;letter-spacing:.28em;color:var(--mute);margin-top:-2px}
-.nav ul{display:flex;gap:2.4rem;list-style:none;font-size:.86rem}
-.nav ul a{position:relative;padding:.2rem 0}
-.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1.4rem 0;transition:transform .6s var(--ease),padding .6s var(--ease)}
+.nav.hide{transform:translateY(-120%)}
+.nav-bar{width:min(1240px,90vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.55rem .55rem .55rem 1.2rem;border-radius:999px;border:1px solid transparent;transition:background .6s var(--ease),border-color .6s,box-shadow .6s,width .8s var(--ease)}
+.nav.scrolled{padding:.8rem 0}
+.nav.scrolled .nav-bar{width:min(1120px,94vw);background:rgba(245,240,231,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-color:rgba(30,38,33,.08);box-shadow:0 18px 40px -24px rgba(30,38,33,.35)}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:"Fraunces",serif;font-size:1.25rem;letter-spacing:.18em;line-height:1.1}
+.logo svg{width:30px;height:30px;transition:transform .8s var(--ease)}
+.logo:hover svg{transform:rotate(-12deg) scale(1.08)}
+.logo small{display:block;font-family:"Manrope";font-size:.7rem;letter-spacing:.28em;color:var(--mute);margin-top:2px}
+.nav-links{display:flex;list-style:none;position:relative;font-size:.86rem;padding:.3rem;border-radius:999px}
+.nav-links a{position:relative;z-index:1;display:block;padding:.6rem 1.05rem;border-radius:999px;transition:color .4s}
+.nav-links a.active{color:var(--paper)}
+.nav-pill{position:absolute;top:.3rem;left:0;height:calc(100% - .6rem);border-radius:999px;background:var(--ink);opacity:0;transition:transform .6s var(--ease),width .6s var(--ease),opacity .4s}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+.nav-phone{display:flex;align-items:center;gap:.55rem;font-size:.84rem;padding:.6rem .9rem;border-radius:999px;transition:background .4s}
+.nav-phone:hover{background:rgba(30,38,33,.06)}
+.nav-phone svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.live{width:7px;height:7px;border-radius:50%;background:#6E8A55;position:relative}
+.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2s var(--ease) infinite}
+.menu-toggle{display:none;align-items:center;gap:.7rem;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:.75rem 1.1rem;font:inherit;font-size:.82rem;cursor:pointer}
+.menu-toggle i{width:18px;height:8px;position:relative;display:block}
+.menu-toggle i::before,.menu-toggle i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+.menu-toggle i::before{top:0}.menu-toggle i::after{top:6.5px}
+.menu-open .menu-toggle i::before{top:3.25px;transform:rotate(45deg)}
+.menu-open .menu-toggle i::after{top:3.25px;transform:rotate(-45deg)}
+
+/* mobile menu */
+.menu{position:fixed;inset:0;z-index:45;background:var(--ink);color:var(--paper);display:grid;grid-template-rows:1fr auto;padding:7rem 6vw 2.4rem;clip-path:circle(0% at calc(100% - 3.2rem) 2.6rem);transition:clip-path .9s var(--ease);visibility:hidden}
+.menu-open .menu{clip-path:circle(150% at calc(100% - 3.2rem) 2.6rem);visibility:visible}
+.menu::before{content:"";position:absolute;inset:0;background:url(images/3-lounge.jpg) center/cover;opacity:.16}
+.menu > *{position:relative}
+.menu ol{list-style:none;counter-reset:m;align-self:center}
+.menu li{overflow:hidden;border-bottom:1px solid rgba(245,240,231,.12)}
+.menu li a{display:flex;align-items:baseline;gap:1.2rem;padding:.9rem 0;font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2rem,8vw,3.4rem);line-height:1.1;transform:translateY(110%);transition:transform .8s var(--ease),color .4s}
+.menu li a::before{counter-increment:m;content:"0" counter(m);font-family:"Manrope";font-size:.75rem;letter-spacing:.14em;color:var(--teal-soft)}
+.menu li a:hover{color:var(--teal-soft);font-style:italic}
+.menu-open .menu li a{transform:none}
+.menu-open .menu li:nth-child(1) a{transition-delay:.25s}.menu-open .menu li:nth-child(2) a{transition-delay:.3s}.menu-open .menu li:nth-child(3) a{transition-delay:.35s}.menu-open .menu li:nth-child(4) a{transition-delay:.4s}.menu-open .menu li:nth-child(5) a{transition-delay:.45s}.menu-open .menu li:nth-child(6) a{transition-delay:.5s}
+.menu-foot{display:flex;flex-wrap:wrap;gap:.8rem;opacity:0;transition:opacity .6s .55s}
+.menu-open .menu-foot{opacity:1}
+.chip-link{display:inline-flex;align-items:center;gap:.55rem;padding:.75rem 1.1rem;border:1px solid rgba(245,240,231,.25);border-radius:999px;font-size:.86rem;transition:background .4s,border-color .4s}
+.chip-link:hover{background:var(--teal);border-color:var(--teal)}
+.chip-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.chip-link svg .f{fill:currentColor;stroke:none}
+body.menu-open{overflow:hidden}
+body.menu-open .wa{transform:scale(0)}
+body.menu-open .nav .nav-bar{background:transparent;border-color:transparent;box-shadow:none}
+body.menu-open .nav .logo,body.menu-open .nav-phone{color:var(--paper);border-color:rgba(245,240,231,.25)}
+body.menu-open .nav .logo small{color:rgba(245,240,231,.6)}
+body.menu-open .menu-toggle{background:var(--paper);color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 1.6rem;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.86rem;font-weight:500;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;background:var(--teal);border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
 .btn:hover::before{transform:none}
@@ -66,9 +106,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .btn:hover .arr{transform:translateX(4px)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .btn.ghost:hover{color:var(--paper)}
-.menu-toggle{display:none;background:none;border:0;width:34px;height:20px;position:relative;cursor:pointer}
-.menu-toggle span{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:.4s var(--ease)}
-.menu-toggle span:first-child{top:4px}.menu-toggle span:last-child{bottom:4px}
 
 /* hero */
 .hero{min-height:100vh;padding-top:8.5rem;position:relative;display:flex;flex-direction:column}
@@ -252,11 +289,40 @@ section{padding:clamp(5rem,11vw,9.5rem) 0}
 .info-list a:hover{color:var(--teal-soft)}
 .note{font-size:.78rem;color:rgba(245,240,231,.62)}
 
-footer{background:var(--ink);color:rgba(245,240,231,.64);border-top:1px solid rgba(245,240,231,.1);padding:2rem 0;font-size:.8rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer{background:#161C18;color:rgba(245,240,231,.7);position:relative;overflow:hidden;padding-top:clamp(4rem,8vw,6.5rem)}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.2fr;gap:3rem;padding-bottom:4rem;border-bottom:1px solid rgba(245,240,231,.1)}
+.foot-brand .logo{color:var(--paper)}
+.foot-brand .logo small{color:rgba(245,240,231,.6)}
+.foot-brand p{margin:1.4rem 0 1.8rem;max-width:22rem;font-size:.95rem;line-height:1.7}
+.foot-social{display:flex;gap:.6rem}
+.foot-social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,240,231,.2);display:grid;place-items:center;color:var(--paper);transition:background .4s,border-color .4s,transform .5s var(--ease)}
+.foot-social a:hover{background:var(--teal);border-color:var(--teal);transform:translateY(-3px)}
+.foot-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.foot-social svg .f{fill:currentColor;stroke:none}
+footer h4{font-family:"Manrope";font-weight:500;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-soft);margin-bottom:1.3rem}
+footer ul{list-style:none;display:grid;gap:.7rem;font-size:.95rem}
+footer ul a{position:relative;color:rgba(245,240,231,.78);transition:color .3s,padding .5s var(--ease)}
+footer ul a:hover{color:var(--paper);padding-left:.9rem}
+footer ul a::before{content:"";position:absolute;left:0;top:50%;width:0;height:1px;background:var(--teal-soft);transition:width .5s var(--ease)}
+footer ul a:hover::before{width:.6rem}
+.foot-contact li{display:grid;gap:.15rem}
+.foot-contact small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,231,.55)}
+.foot-contact a,.foot-contact span{font-family:"Fraunces",serif;font-weight:300;font-size:1.2rem;color:var(--paper)}
+.foot-contact a:hover{padding-left:0;color:var(--teal-soft)}
+.foot-contact a::before{display:none}
+.wordmark{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(5rem,24vw,22rem);line-height:.8;letter-spacing:-.04em;text-align:center;padding:3rem 0 0;white-space:nowrap;user-select:none;
+  color:transparent;-webkit-text-stroke:1px rgba(245,240,231,.25);transition:color 2s var(--ease) .2s,-webkit-text-stroke-color 2s}
+.wordmark.in{color:var(--teal-soft);-webkit-text-stroke-color:transparent}
+.wordmark em{font-style:italic}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.6rem 0 2rem;font-size:.82rem;border-top:1px solid rgba(245,240,231,.1);margin-top:2rem}
+.to-top{display:inline-flex;align-items:center;gap:.8rem;background:none;border:0;color:var(--paper);font:inherit;font-size:.82rem;cursor:pointer}
+.to-top span{width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,240,231,.25);display:grid;place-items:center;transition:background .4s,transform .6s var(--ease)}
+.to-top:hover span{background:var(--teal);border-color:var(--teal);transform:translateY(-4px)}
+@media (max-width:980px){.foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+@media (max-width:560px){.foot-top{grid-template-columns:1fr}}
 
 /* floating wa */
-.wa{position:fixed;right:1.4rem;bottom:1.4rem;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(95,111,80,.7);transform:scale(0);transition:transform .6s var(--ease)}
+.wa{position:fixed;right:1.4rem;bottom:1.4rem;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.35);transform:scale(0);transition:transform .6s var(--ease)}
 .wa.show{transform:scale(1)}
 .wa svg{width:26px;height:26px;fill:#fff}
 .wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--teal);animation:ping 2.4s var(--ease) infinite}
@@ -312,11 +378,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   .svc{grid-template-columns:3rem 1fr 2.6rem}
   .svc p{grid-column:2/3}
   .svc .plus{grid-row:1;grid-column:3}
-  .nav ul,.nav .btn{display:none}
-  .menu-toggle{display:block}
-  .nav.open ul{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--paper);justify-content:center;align-items:center;gap:1.6rem;font-family:"Fraunces";font-size:2rem;z-index:-1}
-  .nav.open .menu-toggle span:first-child{top:9px;transform:rotate(45deg)}
-  .nav.open .menu-toggle span:last-child{bottom:9px;transform:rotate(-45deg)}
+  .nav-links,.nav-right .btn,.nav-phone span{display:none}
+  .menu-toggle{display:inline-flex}
+  .nav-phone{padding:.7rem;border:1px solid var(--line)}
   .quote-block{position:static}
   .show-visual{min-height:52vh}
   .form-row{grid-template-columns:1fr}
@@ -339,24 +403,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <div class="progress" id="progress"></div>
 <div class="cursor" id="cursor"></div>
 
-<nav class="nav" id="nav">
-  <div class="wrap">
+<nav class="nav" id="nav" aria-label="Ana menü">
+  <div class="nav-bar">
     <a href="#top" class="logo" aria-label="Elora Dent Mimarlık ana sayfa">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10c-6 0-10 5-10 12 0 9 4 14 6 22 1 5 2 12 6 12 4 0 4-10 10-10s6 10 10 10c4 0 5-7 6-12 2-8 6-13 6-22 0-7-4-12-10-12-5 0-7 3-12 3s-7-3-12-3z" fill="none" stroke="#7D8C6A" stroke-width="3"/></svg>
       <div>ELORA<small>DENT MİMARLIK</small></div>
     </a>
-    <ul>
+    <ul class="nav-links" id="navLinks">
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
       <li><a href="#yaklasim">Yaklaşım</a></li>
-      <li><a href="#hizmetler">Hizmetler</a></li>
       <li><a href="#planlama">Planlama</a></li>
+      <li><a href="#hizmetler">Hizmetler</a></li>
       <li><a href="#projeler">Tasarım</a></li>
       <li><a href="#surec">Süreç</a></li>
       <li><a href="#iletisim">İletişim</a></li>
     </ul>
-    <a href="#iletisim" class="btn" data-hover>Proje görüşmesi <span class="arr">→</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menü"><span></span><span></span></button>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+905305961528" aria-label="Telefonla arayın"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>0530 596 15 28</span></a>
+      <a href="#iletisim" class="btn" data-hover>Proje görüşmesi <span class="arr">→</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu"><i></i><span>Menü</span></button>
+    </div>
   </div>
 </nav>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <ol>
+    <li><a href="#yaklasim">Yaklaşım</a></li>
+    <li><a href="#planlama">Planlama</a></li>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#projeler">Tasarım</a></li>
+    <li><a href="#surec">Süreç</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ol>
+  <div class="menu-foot">
+    <a class="chip-link" href="tel:+905305961528"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 0530 596 15 28</a>
+    <a class="chip-link" href="https://wa.me/905305961528" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.8A8.5 8.5 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z" class="f"/></svg> WhatsApp</a>
+    <a class="chip-link" href="https://www.instagram.com/eloradentmimarlik/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="f"/></svg> Instagram</a>
+  </div>
+</div>
 
 <header class="hero wrap" id="top">
   <div class="hero-grid">
@@ -633,8 +717,55 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Elora Dent Mimarlık</span>
-    <span>Fonksiyonel · Estetik · Sürdürülebilir</span>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="logo" aria-label="Elora Dent Mimarlık ana sayfa">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10c-6 0-10 5-10 12 0 9 4 14 6 22 1 5 2 12 6 12 4 0 4-10 10-10s6 10 10 10c4 0 5-7 6-12 2-8 6-13 6-22 0-7-4-12-10-12-5 0-7 3-12 3s-7-3-12-3z" fill="none" stroke="#DCC9A0" stroke-width="3"/></svg>
+          <div>ELORA<small>DENT MİMARLIK</small></div>
+        </a>
+        <p>Diş klinikleri için uzmanlaşmış mimari. Tasarımdan ruhsata, Türkiye genelinde anahtar teslim klinik projeleri.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/eloradentmimarlik/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="f"/></svg></a>
+          <a href="https://wa.me/905305961528" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.8A8.5 8.5 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z" class="f"/></svg></a>
+          <a href="tel:+905305961528" aria-label="Telefon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Keşfet</h4>
+        <ul>
+          <li><a href="#yaklasim">Yaklaşım</a></li>
+          <li><a href="#planlama">Planlama</a></li>
+          <li><a href="#hizmetler">Hizmetler</a></li>
+          <li><a href="#projeler">Tasarım</a></li>
+          <li><a href="#surec">Süreç</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="#hizmetler">Konsept &amp; iç mimari</a></li>
+          <li><a href="#hizmetler">Anahtar teslim uygulama</a></li>
+          <li><a href="#hizmetler">Cihaz kurulumu</a></li>
+          <li><a href="#hizmetler">Ruhsat &amp; resmi süreçler</a></li>
+          <li><a href="#hizmetler">İç mekân &amp; mobilya</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <ul class="foot-contact">
+          <li><small>Telefon</small><a href="tel:+905305961528">0530 596 15 28</a></li>
+          <li><small>Showroom</small><span>İpekyolu</span></li>
+          <li><small>Hizmet bölgesi</small><span>Türkiye geneli</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wordmark" id="wordmark" aria-hidden="true">Elora <em>Dent</em></div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Elora Dent Mimarlık · Tüm hakları saklıdır.</span>
+      <span>Fonksiyonel · Estetik · Sürdürülebilir</span>
+      <button class="to-top" id="toTop">Başa dön <span>↑</span></button>
+    </div>
   </div>
 </footer>
 
@@ -655,11 +786,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
   // nav + progress + wa
   const nav = $('#nav'), prog = $('#progress'), wa = $('#wa');
+  let lastY = 0;
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     nav.classList.toggle('scrolled', y > 40);
+    if (!document.body.classList.contains('menu-open')) nav.classList.toggle('hide', y > lastY && y > 400);
+    lastY = y;
+    if (typeof updatePill === 'function') updatePill();
+    if (typeof footEl !== 'undefined') wa.classList.toggle('show', y > innerHeight * .6 && footEl.getBoundingClientRect().top > innerHeight - 80);
     prog.style.width = (y / h * 100) + '%';
-    wa.classList.toggle('show', y > innerHeight * .6);
     if (!reduce) {
       const hi = $('.hero-img img'); if (hi && y < innerHeight * 1.2) hi.style.setProperty('--py', (y * .12) + 'px');
       const sv = $('.show-visual img');
@@ -669,14 +804,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   };
   addEventListener('scroll', onScroll, { passive: true });
 
-  $('#menuToggle').addEventListener('click', () => nav.classList.toggle('open'));
-  $$('.nav ul a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  // mobile menu
+  const toggle = $('#menuToggle'), menu = $('#menu');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open);
+    $('span', toggle).textContent = open ? 'Kapat' : 'Menü';
+    if (open) nav.classList.remove('hide');
+  };
+  toggle.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // active section pill
+  const pill = $('#navPill'), navAs = $$('#navLinks a');
+  const movePill = a => {
+    navAs.forEach(x => x.classList.toggle('active', x === a));
+    if (!a) { pill.style.opacity = 0; return; }
+    pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px';
+    pill.style.transform = `translateX(${a.offsetLeft}px)`;
+  };
+  const secs = navAs.map(a => [a, $(a.getAttribute('href'))]).filter(([, t]) => t);
+  let curA;
+  const updatePill = () => {
+    const mid = innerHeight * .45; let hit = null;
+    secs.forEach(([a, t]) => { if (t.getBoundingClientRect().top <= mid) hit = a; });
+    if (hit !== curA) { curA = hit; movePill(hit); }
+  };
+  const footEl = $('footer');
+
+  // footer
+  $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
   // reveals
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal, #steps').forEach(el => io.observe(el));
+  $$('.reveal, #steps, #wordmark').forEach(el => io.observe(el));
 
   // manifesto word-by-word light up
   const man = $('#manifesto');

@@ -1,0 +1,51 @@
+[
+  {
+    "file": "1-reception.jpg",
+    "prompt": "Photorealistic architectural interior photograph, wide landscape 3:2. A high-end boutique dental clinic reception. A sweeping curved cream lime-plaster wall with a hidden warm LED cove light tracing its edge, a rounded reception desk clad in sage green vertical fluted wood with a warm travertine top, brushed brass slim pendant lights, two cream boucle lounge armchairs, a small olive tree in a stone planter, honed light travertine floor. Soft daylight mixed with warm 2700K accent light. Calm, luxurious, welcoming, not sterile. Shot with a 24mm tilt-shift lens, eye level, Architectural Digest style. Absolutely no text, letters, logos or signage anywhere.",
+    "refs": [],
+    "date": "2026-12-13",
+    "source": "Codex image_gen (AI)"
+  },
+  {
+    "file": "2-treatment.jpg",
+    "prompt": "Photorealistic architectural interior photograph, portrait 4:5. A modern premium dental treatment room. A beige leather dental chair with an overhead operating light, low sage green cabinetry with slim brushed brass handles, a wide backlit rounded mirror, a large window with sheer linen curtains letting in soft daylight, warm white walls, light oak floor. Minimal, spotless, calm and high-end. Shot at eye level with a 28mm lens, editorial interior photography. Absolutely no text, letters, logos or screens with writing.",
+    "refs": [],
+    "date": "2026-12-13",
+    "source": "Codex image_gen (AI)"
+  },
+  {
+    "file": "3-lounge.jpg",
+    "prompt": "Photorealistic architectural interior photograph, portrait 4:5. The waiting lounge of a luxury dental clinic. A curved cream boucle sofa, a round travertine coffee table, arched wall niches with warm backlit shelves holding ceramics and plants, a ceiling with a soft curved LED cove, sage green accent wall with fluted panels, warm evening ambience. Serene, hotel-like, inviting. Editorial interior photography, 28mm lens. Absolutely no text, letters or logos.",
+    "refs": [],
+    "date": "2026-12-13",
+    "source": "Codex image_gen (AI)"
+  },
+  {
+    "file": "4-corridor.jpg",
+    "prompt": "Photorealistic architectural interior photograph, portrait 4:5. A bright corridor inside a premium dental clinic: frosted glass partitions with slim black frames looking into treatment rooms, a dental chair softly visible through the glass, vertical fluted sage green wall panels, a continuous linear LED ceiling light, polished light stone floor reflecting the light, a single potted plant. One-point perspective, clean and architectural. Absolutely no text, letters, numbers or logos.",
+    "refs": [],
+    "date": "2026-12-13",
+    "source": "Codex image_gen (AI)"
+  },
+  {
+    "file": "5-materials.jpg",
+    "prompt": "Photorealistic top-down still life photograph, portrait 4:5. Interior architecture material samples arranged on a warm stone table: travertine tiles, a sage green fluted wood panel sample, brushed brass strips, cream lime plaster swatch, terrazzo sample, linen fabric swatch, an architect's pencil and a rolled floor plan sketch without readable text. Soft directional window light with gentle shadows, calm editorial mood board, refined and tactile. Absolutely no readable text, letters or logos.",
+    "refs": [],
+    "date": "2026-12-13",
+    "source": "Codex image_gen (AI)"
+  },
+  {
+    "file": "6-sterilization.jpg",
+    "prompt": "Photorealistic architectural interior photograph, portrait 4:5. A modern dental clinic sterilization room: brushed stainless steel counters with an integrated sink, a compact autoclave, white handleless cabinets, sage green back wall, organized trays behind glass doors, bright even daylight, spotless and orderly. Clean editorial interior photography, 28mm lens. Absolutely no text, labels, letters or logos.",
+    "refs": [],
+    "date": "2026-12-13",
+    "source": "Codex image_gen (AI)"
+  },
+  {
+    "file": "7-consult.jpg",
+    "prompt": "Photorealistic architectural interior photograph, portrait 4:5. A dentist consultation office in a luxury clinic: a warm walnut desk, two cream upholstered chairs, a large wall-mounted screen turned off, open shelves with books and a ceramic vase, a large window with city view at golden hour, soft warm light, sage green and cream palette with brass accents. Trustworthy, calm, premium. Editorial interior photography. Absolutely no text, letters or logos.",
+    "refs": [],
+    "date": "2026-12-13",
+    "source": "Codex image_gen (AI)"
+  }
+]
