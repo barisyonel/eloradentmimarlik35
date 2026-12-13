@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elora Dent Mimarlık | Diş Kliniklerine Özel Mimari</title>
+<meta name="description" content="Elora Dent Mimarlık: diş klinikleri için uzmanlaşmış mimari. Fonksiyonel, estetik ve sürdürülebilir anahtar teslim klinik projeleri. Gemlik, Yalova, Kartal, Gebze ve daha fazlası.">
+<meta property="og:title" content="Elora Dent Mimarlık">
+<meta property="og:description" content="Diş klinikleri için uzmanlaşmış mimari. Anahtar teslim projeler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F0E7;
+  --paper-2:#ECE4D6;
+  --ink:#1E2621;
+  --ink-2:#39433B;
+  --mute:#5E6359;
+  --line:rgba(30,38,33,.14);
+  --teal:#5F6F50;
+  --teal-soft:#DCC9A0;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--teal);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Fraunces",Georgia,serif;font-weight:300}
+.wrap{width:min(1240px,90vw);margin:0 auto}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* loader */
+.loader{position:fixed;inset:0;background:var(--ink);z-index:200;display:grid;place-items:center;transition:clip-path 1.1s var(--ease) .2s;clip-path:inset(0 0 0 0)}
+.loader.done{clip-path:inset(0 0 100% 0)}
+.loader-mark{color:var(--paper);text-align:center}
+.loader-mark svg{width:64px;height:64px;margin:0 auto 1.2rem}
+.loader-mark svg path{stroke:var(--teal-soft);stroke-width:1.4;fill:none;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.4s var(--ease) forwards}
+.loader-word{font-family:"Fraunces",serif;font-size:1.6rem;letter-spacing:.4em;font-weight:300;overflow:hidden}
+.loader-word span{display:inline-block;transform:translateY(110%);animation:up .9s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes up{to{transform:none}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .5s,backdrop-filter .5s,padding .5s;padding:1.6rem 0}
+.nav.scrolled{background:rgba(245,240,231,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.9rem 0;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:"Fraunces",serif;font-size:1.25rem;letter-spacing:.18em}
+.logo svg{width:30px;height:30px}
+.logo small{display:block;font-family:"Manrope";font-size:.7rem;letter-spacing:.28em;color:var(--mute);margin-top:-2px}
+.nav ul{display:flex;gap:2.4rem;list-style:none;font-size:.86rem}
+.nav ul a{position:relative;padding:.2rem 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 1.6rem;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.86rem;font-weight:500;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--teal);border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{color:var(--paper)}
+.menu-toggle{display:none;background:none;border:0;width:34px;height:20px;position:relative;cursor:pointer}
+.menu-toggle span{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:.4s var(--ease)}
+.menu-toggle span:first-child{top:4px}.menu-toggle span:last-child{bottom:4px}
+
+/* hero */
+.hero{min-height:100vh;padding-top:8.5rem;position:relative;display:flex;flex-direction:column}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center;flex:1}
+.hero h1{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.8rem,6.4vw,6.2rem);line-height:.98;letter-spacing:-.025em;margin:1.6rem 0 2rem}
+.hero h1 em{font-style:italic;color:var(--teal)}
+.line{display:block;overflow:hidden;padding-bottom:.08em}
+.line > span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.ready .line > span{transform:none}
+.ready .line:nth-child(2) > span{transition-delay:.1s}
+.ready .line:nth-child(3) > span{transition-delay:.2s}
+.hero p.lead{font-size:1.08rem;color:var(--ink-2);max-width:30rem;opacity:0;transform:translateY(20px);transition:1s var(--ease) .5s}
+.hero .cta{display:flex;gap:1rem;margin-top:2.4rem;flex-wrap:wrap;opacity:0;transform:translateY(20px);transition:1s var(--ease) .65s}
+.ready .hero p.lead,.ready .hero .cta{opacity:1;transform:none}
+
+.plan-card{position:relative;aspect-ratio:1/1.02;background:var(--paper-2);border-radius:4px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(30,38,33,.35)}
+.plan-card::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;opacity:.45}
+.plan-card svg{position:absolute;inset:6%;width:88%;height:88%}
+.plan-card .wall{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:square}
+.plan-card .thin{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.7}
+.plan-card .chair{fill:none;stroke:var(--teal);stroke-width:1.4}
+.plan-card .label{font-family:"Manrope";font-size:10px;letter-spacing:.16em;fill:var(--mute);text-transform:uppercase}
+.plan-card .room{fill:var(--teal);opacity:0;transition:opacity .5s}
+.plan-card .zone:hover .room,.plan-card .zone.active .room{opacity:.12}
+.plan-card .zone{cursor:pointer}
+.draw{stroke-dasharray:var(--len,1000);stroke-dashoffset:var(--len,1000)}
+.plan-card.in .draw{animation:drawline 2.6s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes drawline{to{stroke-dashoffset:0}}
+.fade-svg{opacity:0;transition:opacity 1s ease 2.2s}
+.plan-card.in .fade-svg{opacity:1}
+.plan-tag{position:absolute;left:1.2rem;bottom:1.2rem;right:1.2rem;display:flex;justify-content:space-between;align-items:flex-end;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.plan-info{position:absolute;top:1.2rem;right:1.2rem;background:var(--ink);color:var(--paper);padding:.9rem 1.1rem;border-radius:3px;max-width:15rem;font-size:.8rem;line-height:1.45;opacity:0;transform:translateY(-6px);transition:.45s var(--ease);pointer-events:none}
+.plan-info.show{opacity:1;transform:none}
+.plan-info b{display:block;font-family:"Fraunces";font-weight:400;font-size:1rem;margin-bottom:.25rem;color:var(--teal-soft)}
+
+.scroll-cue{display:flex;align-items:center;gap:1rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:2.4rem 0}
+.scroll-cue i{width:1px;height:46px;background:var(--line);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--ink);animation:cue 2s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:1.6rem 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:3.5rem;animation:marq 38s linear infinite;font-family:"Fraunces",serif;font-size:clamp(1.6rem,3vw,2.6rem);font-weight:300}
+.marquee-track span{display:inline-flex;align-items:center;gap:3.5rem}
+.marquee-track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.marquee-track em{font-style:italic;color:var(--mute)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(5rem,11vw,9.5rem) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:end;margin-bottom:clamp(3rem,6vw,5.5rem)}
+.sec-head h2{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.04;letter-spacing:-.02em}
+.sec-head h2 em{font-style:italic;color:var(--teal)}
+.sec-head p{color:var(--ink-2);max-width:34rem;justify-self:end}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.1s}.reveal[data-delay="2"]{transition-delay:.2s}.reveal[data-delay="3"]{transition-delay:.3s}
+
+/* manifesto */
+.manifesto{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.manifesto .big{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(1.8rem,4vw,3.6rem);line-height:1.22;letter-spacing:-.015em;max-width:62rem}
+.manifesto .big .w{opacity:.16;transition:opacity .4s}
+.manifesto .big .w.on{opacity:1}
+.manifesto .big em{font-style:italic;color:var(--teal-soft)}
+.manifesto .eyebrow{color:rgba(245,240,231,.64);margin-bottom:2.4rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:5rem;border-top:1px solid rgba(245,240,231,.14)}
+.pillar{padding:2.2rem 2rem 0 0}
+.pillar + .pillar{padding-left:2rem;border-left:1px solid rgba(245,240,231,.14)}
+.pillar span{font-size:.72rem;letter-spacing:.2em;color:var(--teal-soft)}
+.pillar h3{font-family:"Fraunces",serif;font-weight:300;font-size:1.9rem;margin:.6rem 0 .7rem}
+.pillar p{color:rgba(245,240,231,.62);font-size:.95rem}
+
+/* services */
+.services{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:5rem 1.1fr 1.4fr 3rem;gap:2rem;align-items:center;padding:2.2rem 0;border-bottom:1px solid var(--line);position:relative;cursor:default;transition:padding .6s var(--ease)}
+.svc::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.svc{isolation:isolate}
+.svc:hover{padding-left:1.6rem;padding-right:1.6rem;color:var(--paper)}
+.svc:hover::before{transform:scaleY(1)}
+.svc .n{font-size:.8rem;letter-spacing:.14em;color:var(--mute);transition:color .5s}
+.svc:hover .n{color:var(--teal-soft)}
+.svc h3{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.1}
+.svc p{font-size:.95rem;color:var(--ink-2);transition:color .5s}
+.svc:hover p{color:rgba(245,240,231,.72)}
+.svc .plus{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:transform .6s var(--ease),background .5s}
+.svc:hover .plus{transform:rotate(45deg);background:var(--teal);border-color:var(--teal)}
+
+/* why / expertise */
+.why{background:var(--paper-2)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.card{background:var(--paper);padding:2.2rem 1.8rem 2rem;border-radius:4px;position:relative;overflow:hidden;min-height:20rem;display:flex;flex-direction:column;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(30,38,33,.3)}
+.card svg{width:56px;height:56px;margin-bottom:auto}
+.card svg *{fill:none;stroke:var(--ink);stroke-width:1.2}
+.card svg .acc{stroke:var(--teal)}
+.card h3{font-family:"Fraunces",serif;font-weight:300;font-size:1.45rem;margin:2.4rem 0 .6rem;line-height:1.15}
+.card p{font-size:.9rem;color:var(--ink-2)}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.card:hover::after{transform:scaleX(1)}
+
+/* value / impact */
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.impact-list{list-style:none;border-top:1px solid var(--line)}
+.impact-list li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.6rem 0;border-bottom:1px solid var(--line)}
+.impact-list li b{font-family:"Fraunces",serif;font-weight:400;font-size:1.25rem;display:block;margin-bottom:.3rem}
+.impact-list li span.k{font-size:.78rem;letter-spacing:.14em;color:var(--teal);padding-top:.35rem}
+.impact-list li p{color:var(--ink-2);font-size:.95rem}
+.quote-block{position:sticky;top:8rem}
+.quote-block blockquote{font-family:"Fraunces",serif;font-weight:300;font-style:italic;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.2;letter-spacing:-.01em}
+.quote-block blockquote::before{content:"“";display:block;font-size:5rem;line-height:.6;color:var(--teal);font-style:normal;margin-bottom:1rem}
+.quote-block .sig{margin-top:1.6rem;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* projects */
+.projects{background:var(--ink);color:var(--paper)}
+.projects .sec-head p{color:rgba(245,240,231,.66)}
+.projects .eyebrow{color:rgba(245,240,231,.64)}
+.proj-rail{display:flex;gap:1.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.6rem;cursor:grab;scrollbar-width:none}
+.proj-rail::-webkit-scrollbar{display:none}
+.proj-rail.drag{cursor:grabbing;scroll-snap-type:none}
+.proj{flex:0 0 clamp(270px,30vw,400px);scroll-snap-align:start;user-select:none}
+.proj-img{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative;background:#262E28}
+.proj-img .art{position:absolute;inset:0;transition:transform 1.2s var(--ease)}
+.proj:hover .proj-img .art{transform:scale(1.06)}
+.proj-img svg{width:100%;height:100%}
+.proj-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:1.1rem}
+.proj-meta h3{font-family:"Fraunces",serif;font-weight:300;font-size:1.6rem}
+.proj-meta span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,231,.64)}
+.proj-img .badge{position:absolute;top:1rem;left:1rem;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(245,240,231,.12);backdrop-filter:blur(6px);padding:.5rem .95rem;border-radius:99px}
+.rail-ctrl{display:flex;align-items:center;gap:1.4rem;margin-top:1.8rem}
+.rail-progress{flex:1;height:1px;background:rgba(245,240,231,.16);position:relative}
+.rail-progress i{position:absolute;left:0;top:0;height:1px;background:var(--teal-soft);width:20%;transition:width .2s}
+.rail-ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,240,231,.3);background:none;color:var(--paper);cursor:pointer;font-size:1rem;transition:.4s var(--ease)}
+.rail-ctrl button:hover{background:var(--teal);border-color:var(--teal)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.steps::before{content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:var(--line)}
+.steps .bar{position:absolute;top:22px;left:0;height:1px;background:var(--teal);width:0;transition:width 2.4s var(--ease)}
+.steps.in .bar{width:100%}
+.step{padding-right:1.6rem;position:relative}
+.step .dot{width:45px;height:45px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);display:grid;place-items:center;font-size:.78rem;position:relative;z-index:1;transition:background .5s,color .5s}
+.step:hover .dot{background:var(--ink);color:var(--paper)}
+.step h3{font-family:"Fraunces",serif;font-weight:300;font-size:1.4rem;margin:1.6rem 0 .5rem}
+.step p{font-size:.9rem;color:var(--ink-2)}
+
+/* showroom */
+.showroom{padding:0}
+.show-inner{display:grid;grid-template-columns:1fr 1fr;min-height:80vh}
+.show-visual{background:var(--teal);position:relative;overflow:hidden}
+.show-visual svg{position:absolute;inset:0;width:100%;height:100%}
+.show-text{padding:clamp(3rem,7vw,7rem);display:flex;flex-direction:column;justify-content:center;background:var(--paper-2)}
+.show-text h2{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.2rem,4.4vw,4rem);line-height:1.04;margin:1.4rem 0 1.4rem;letter-spacing:-.02em}
+.show-text h2 em{font-style:italic;color:var(--teal)}
+.show-text p{color:var(--ink-2);max-width:30rem;margin-bottom:2.2rem}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);overflow:hidden;position:relative}
+.contact h2{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.8rem,8vw,7.6rem);line-height:.95;letter-spacing:-.03em}
+.contact h2 em{font-style:italic;color:var(--teal-soft)}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;margin-top:4.5rem;align-items:start}
+.form{display:grid;gap:1.4rem}
+.field{position:relative}
+.field input,.field select,.field textarea{width:100%;background:none;border:0;border-bottom:1px solid rgba(245,240,231,.25);color:var(--paper);font:inherit;font-size:1rem;padding:1.3rem 0 .7rem;outline:none;transition:border-color .4s;border-radius:0;-webkit-appearance:none;appearance:none}
+.field select option{color:var(--ink)}
+.field textarea{resize:none;min-height:5.5rem}
+.field label{position:absolute;left:0;top:1.3rem;color:rgba(245,240,231,.64);font-size:.95rem;pointer-events:none;transition:.4s var(--ease)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal-soft)}
+.field input:focus + label,.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,.field textarea:not(:placeholder-shown) + label,
+.field select + label{top:0;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-soft)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.contact .btn{background:var(--paper);color:var(--ink);justify-self:start;border:0;cursor:pointer;font:inherit;font-size:.9rem;font-weight:500}
+.contact .btn:hover{color:var(--paper)}
+.info-list{list-style:none}
+.info-list li{padding:1.4rem 0;border-bottom:1px solid rgba(245,240,231,.14)}
+.info-list small{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,231,.64);margin-bottom:.35rem}
+.info-list a,.info-list span{font-family:"Fraunces",serif;font-weight:300;font-size:1.5rem}
+.info-list a:hover{color:var(--teal-soft)}
+.note{font-size:.78rem;color:rgba(245,240,231,.62)}
+
+footer{background:var(--ink);color:rgba(245,240,231,.64);border-top:1px solid rgba(245,240,231,.1);padding:2rem 0;font-size:.8rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* floating wa */
+.wa{position:fixed;right:1.4rem;bottom:1.4rem;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(95,111,80,.7);transform:scale(0);transition:transform .6s var(--ease)}
+.wa.show{transform:scale(1)}
+.wa svg{width:26px;height:26px;fill:#fff}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--teal);animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+
+/* cursor */
+.cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--teal);pointer-events:none;z-index:150;transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),background .4s;mix-blend-mode:multiply}
+.cursor.big{width:64px;height:64px;background:rgba(95,111,80,.25)}
+@media (hover:none){.cursor{display:none}}
+
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--teal);z-index:60;width:0}
+
+
+/* hero media */
+.hero-media{position:relative;margin:0}
+.hero-img{aspect-ratio:4/4.6;border-radius:220px 220px 6px 6px;overflow:hidden;clip-path:inset(100% 0 0 0 round 220px 220px 6px 6px);transition:clip-path 1.6s var(--ease) .25s;box-shadow:0 50px 90px -50px rgba(30,38,33,.55)}
+.ready .hero-img{clip-path:inset(0 0 0 0 round 220px 220px 6px 6px)}
+.hero-img img{width:100%;height:115%;object-fit:cover;transform:scale(1.18);transition:transform 2.6s var(--ease) .25s;will-change:transform}
+.ready .hero-img img{transform:scale(1.02) translateY(var(--py,0px))}
+.hero-chip{position:absolute;left:-2.2rem;bottom:2.6rem;background:rgba(245,240,231,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:1rem 1.3rem;border-radius:6px;box-shadow:0 20px 40px -20px rgba(30,38,33,.4);opacity:0;transform:translateY(16px);transition:1s var(--ease) 1.4s}
+.ready .hero-chip{opacity:1;transform:none}
+.hero-chip b{display:block;font-family:"Fraunces",serif;font-weight:400;font-size:1.15rem}
+.hero-chip span{font-size:.8rem;color:var(--mute)}
+/* planning */
+.planning{background:var(--paper-2)}
+.planning-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.planning-text h2{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(2.2rem,4.4vw,4rem);line-height:1.06;letter-spacing:-.02em;margin:1.4rem 0}
+.planning-text h2 em{font-style:italic;color:var(--teal)}
+.planning-text p{color:var(--ink-2);max-width:30rem}
+.plan-points{list-style:none;margin-top:2rem;border-top:1px solid var(--line)}
+.plan-points li{padding:1rem 0 1rem 1.8rem;border-bottom:1px solid var(--line);position:relative}
+.plan-points li::before{content:"";position:absolute;left:0;top:1.55rem;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+/* gallery images */
+.proj-img img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.proj:nth-child(even) .proj-img{border-radius:180px 180px 4px 4px}
+.locations{margin-top:5rem}
+.locations .eyebrow{color:rgba(245,240,231,.64)}
+.locations ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 2.4rem;margin-top:1.6rem;font-family:"Fraunces",serif;font-weight:300;font-size:clamp(1.6rem,3.4vw,3rem);line-height:1.25}
+.locations li{transition:color .4s}
+.locations li:hover{color:var(--teal-soft);font-style:italic}
+.show-visual img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+@media (max-width:980px){.planning-grid{grid-template-columns:1fr}.hero-chip{left:1rem}.hero-img{aspect-ratio:4/4.4}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero-grid,.sec-head,.impact-grid,.show-inner,.contact-grid{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr;gap:2.4rem}
+  .steps::before,.steps .bar{display:none}
+  .pillars{grid-template-columns:1fr}
+  .pillar + .pillar{padding-left:0;border-left:0;border-top:1px solid rgba(245,240,231,.14);margin-top:2rem}
+  .svc{grid-template-columns:3rem 1fr 2.6rem}
+  .svc p{grid-column:2/3}
+  .svc .plus{grid-row:1;grid-column:3}
+  .nav ul,.nav .btn{display:none}
+  .menu-toggle{display:block}
+  .nav.open ul{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--paper);justify-content:center;align-items:center;gap:1.6rem;font-family:"Fraunces";font-size:2rem;z-index:-1}
+  .nav.open .menu-toggle span:first-child{top:9px;transform:rotate(45deg)}
+  .nav.open .menu-toggle span:last-child{bottom:9px;transform:rotate(-45deg)}
+  .quote-block{position:static}
+  .show-visual{min-height:52vh}
+  .form-row{grid-template-columns:1fr}
+}
+@media (max-width:560px){.why-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-mark">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10c-6 0-10 5-10 12 0 9 4 14 6 22 1 5 2 12 6 12 4 0 4-10 10-10s6 10 10 10c4 0 5-7 6-12 2-8 6-13 6-22 0-7-4-12-10-12-5 0-7 3-12 3s-7-3-12-3z"/></svg>
+    <div class="loader-word"><span>E</span><span style="animation-delay:.05s">L</span><span style="animation-delay:.1s">O</span><span style="animation-delay:.15s">R</span><span style="animation-delay:.2s">A</span></div>
+  </div>
+</div>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Elora Dent Mimarlık ana sayfa">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10c-6 0-10 5-10 12 0 9 4 14 6 22 1 5 2 12 6 12 4 0 4-10 10-10s6 10 10 10c4 0 5-7 6-12 2-8 6-13 6-22 0-7-4-12-10-12-5 0-7 3-12 3s-7-3-12-3z" fill="none" stroke="#7D8C6A" stroke-width="3"/></svg>
+      <div>ELORA<small>DENT MİMARLIK</small></div>
+    </a>
+    <ul>
+      <li><a href="#yaklasim">Yaklaşım</a></li>
+      <li><a href="#hizmetler">Hizmetler</a></li>
+      <li><a href="#planlama">Planlama</a></li>
+      <li><a href="#projeler">Tasarım</a></li>
+      <li><a href="#surec">Süreç</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+    <a href="#iletisim" class="btn" data-hover>Proje görüşmesi <span class="arr">→</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü"><span></span><span></span></button>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Diş klinikleri için uzmanlaşmış mimari</div>
+      <h1>
+        <span class="line"><span>Gülüşler için</span></span>
+        <span class="line"><span><em>tasarlanmış</em></span></span>
+        <span class="line"><span>mekânlar.</span></span>
+      </h1>
+      <p class="lead">Hastanın kapıdan girdiği ilk andan ünite koltuğuna oturduğu ana kadar her metrekareyi tasarlıyoruz. Tasarım, uygulama, cihaz kurulumu ve ruhsat süreçleri; tek elden, anahtar teslim.</p>
+      <div class="cta">
+        <a href="#iletisim" class="btn" data-hover>Kliniğinizi konuşalım <span class="arr">→</span></a>
+        <a href="#projeler" class="btn ghost" data-hover>Projeleri gör</a>
+      </div>
+    </div>
+
+    <figure class="hero-media" id="heroMedia">
+      <div class="hero-img"><img src="images/1-reception.jpg" alt="Kavisli duvarlı, adaçayı yeşili resepsiyon bankolu diş kliniği karşılama alanı" fetchpriority="high"></div>
+      <figcaption class="hero-chip"><b>Türkiye geneli</b><span>Tasarımdan ruhsata, anahtar teslim</span></figcaption>
+    </figure>
+  </div>
+  <div class="scroll-cue"><i></i> Keşfetmek için kaydırın</div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Fonksiyonel</span><span><em>Estetik</em></span><span>Sürdürülebilir</span><span><em>Anahtar teslim</em></span><span>Ergonomik</span><span><em>Hijyenik</em></span>
+    <span>Fonksiyonel</span><span><em>Estetik</em></span><span>Sürdürülebilir</span><span><em>Anahtar teslim</em></span><span>Ergonomik</span><span><em>Hijyenik</em></span>
+  </div>
+</div>
+
+<section class="manifesto" id="yaklasim">
+  <div class="wrap">
+    <div class="eyebrow">Yaklaşımımız</div>
+    <p class="big" id="manifesto">Bir diş kliniği sıradan bir ofis değildir. Hastanın kaygısı, hekimin ergonomisi, sterilizasyonun akışı ve markanın prestiji aynı duvarların içinde buluşur. Biz <em>yalnızca diş kliniklerini</em> tasarlıyoruz, çünkü bu dengeyi kurmak uzmanlık ister.</p>
+    <div class="pillars">
+      <div class="pillar reveal"><span>01</span><h3>Fonksiyonel</h3><p>Hasta, hekim ve asistan trafiğini birbirine karıştırmayan, her adımı kısaltan yerleşimler.</p></div>
+      <div class="pillar reveal" data-delay="1"><span>02</span><h3>Estetik</h3><p>Klinik soğukluğunu kıran, sıcak, güven veren ve markanızı hatırlatan iç mekânlar.</p></div>
+      <div class="pillar reveal" data-delay="2"><span>03</span><h3>Sürdürülebilir</h3><p>Uzun ömürlü, kolay temizlenen malzemeler ve enerji verimli aydınlatma çözümleri.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="planning" id="planlama">
+  <div class="wrap planning-grid">
+    <div class="plan-card reveal" id="planCard" aria-label="Örnek diş kliniği kat planı">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <!-- zones -->
+        <g class="zone" data-title="Karşılama &amp; Bekleme" data-text="Hastanın kaygısını azaltan doğal ışık, akustik yalıtım ve klinik koku izi bırakmayan havalandırma.">
+          <rect class="room" x="20" y="230" width="170" height="150"/>
+        </g>
+        <g class="zone" data-title="Tedavi Ünitesi 01" data-text="Hekim ergonomisine göre 9 ve 12 saat çalışma alanları, gölgesiz aydınlatma ve kablo kanalı planı.">
+          <rect class="room" x="20" y="20" width="120" height="110"/>
+        </g>
+        <g class="zone" data-title="Tedavi Ünitesi 02" data-text="Mahremiyet için cam bölücü, hasta göz hizasında rahatlatıcı görsel yüzey.">
+          <rect class="room" x="140" y="20" width="120" height="110"/>
+        </g>
+        <g class="zone" data-title="Sterilizasyon" data-text="Kirliden temize tek yönlü akış. Personelin hasta koridorundan geçmeden ulaştığı merkezi konum.">
+          <rect class="room" x="260" y="20" width="120" height="110"/>
+        </g>
+        <g class="zone" data-title="Röntgen &amp; Görüntüleme" data-text="Radyasyon kalkanı gerektiren duvarlar ve panoramik cihaz için doğru ölçülendirilmiş oda.">
+          <rect class="room" x="290" y="170" width="90" height="100"/>
+        </g>
+        <g class="zone" data-title="Hekim Odası" data-text="Hasta ile tedavi planının konuşulduğu, güven veren sakin bir danışma alanı.">
+          <rect class="room" x="220" y="290" width="160" height="90"/>
+        </g>
+
+        <!-- walls -->
+        <path class="wall draw" style="--len:1600" d="M20 20 H380 V380 H20 Z"/>
+        <path class="wall draw" style="--len:400;--d:.3s" d="M20 130 H110 M150 130 H380"/>
+        <path class="wall draw" style="--len:300;--d:.5s" d="M140 20 V130 M260 20 V130"/>
+        <path class="wall draw" style="--len:300;--d:.7s" d="M290 170 H380 M290 170 V230 M290 260 V270 H380"/>
+        <path class="wall draw" style="--len:300;--d:.9s" d="M190 230 V380 M20 230 H120 M160 230 H190"/>
+        <path class="wall draw" style="--len:300;--d:1.1s" d="M220 290 H300 M340 290 H380 M220 290 V380"/>
+        <!-- door arcs -->
+        <path class="thin draw" style="--len:200;--d:1.4s" d="M110 130 A40 40 0 0 1 150 170 M120 230 A40 40 0 0 0 160 190 M300 290 A40 40 0 0 1 340 250"/>
+        <!-- chairs (dental units) -->
+        <g class="fade-svg">
+          <path class="chair" d="M60 60 q20 -14 40 0 v40 q-20 10 -40 0 z M70 104 h20 v14 h-20z"/>
+          <circle class="chair" cx="112" cy="52" r="7"/>
+          <path class="chair" d="M180 60 q20 -14 40 0 v40 q-20 10 -40 0 z M190 104 h20 v14 h-20z"/>
+          <circle class="chair" cx="232" cy="52" r="7"/>
+          <rect class="thin" x="272" y="34" width="96" height="16"/>
+          <rect class="thin" x="272" y="98" width="96" height="16"/>
+          <circle class="thin" cx="335" cy="220" r="20"/>
+          <!-- waiting seats -->
+          <rect class="thin" x="36" y="250" width="16" height="110" rx="3"/>
+          <rect class="thin" x="80" y="320" width="80" height="34" rx="17"/>
+          <circle class="thin" cx="120" cy="280" r="14"/>
+          <rect class="thin" x="240" y="320" width="70" height="36"/>
+          <circle class="chair" cx="275" cy="306" r="6"/><circle class="chair" cx="330" cy="338" r="6"/>
+          <text class="label" x="30" y="148">Ünite 01</text>
+          <text class="label" x="150" y="148">Ünite 02</text>
+          <text class="label" x="268" y="148">Sterilizasyon</text>
+          <text class="label" x="300" y="186">Röntgen</text>
+          <text class="label" x="30" y="246">Bekleme</text>
+          <text class="label" x="230" y="306">Hekim</text>
+        </g>
+      </svg>
+      <div class="plan-info" id="planInfo"><b></b><span></span></div>
+      <div class="plan-tag"><span>Örnek planlama · 1:100</span><span>Alanların üzerine gelin</span></div>
+    </div>
+    <div class="planning-text">
+      <div class="eyebrow">Planlama</div>
+      <h2 class="reveal">Her metrekare <em>bir karar.</em></h2>
+      <p class="reveal" data-delay="1">Bir diş kliniğinde duvarın yeri, ünitenin yönü, prizin yüksekliği bile hasta deneyimini ve hekimin gününü değiştirir. Planın üzerindeki alanlara gelin; her birinin neden orada olduğunu görün.</p>
+      <ul class="plan-points">
+        <li class="reveal">Hasta ve personel trafiği ayrı</li>
+        <li class="reveal" data-delay="1">Kirliden temize tek yönlü sterilizasyon akışı</li>
+        <li class="reveal" data-delay="2">Cihaz, tesisat ve elektrik baştan projelendirilir</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="hizmetler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Hizmetler</div>
+        <h2 class="reveal">İlk eskizden <em>ilk hastaya</em> kadar.</h2>
+      </div>
+      <p class="reveal" data-delay="1">Tek muhatap, tek takvim, tek sorumluluk. Kliniğinizin tüm tasarım ve uygulama sürecini uçtan uca yönetiyoruz.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal"><span class="n">01</span><h3>Konsept &amp; iç mimari</h3><p>Markanıza özel renk, malzeme ve atmosfer; 3B görsellerle kliniğinizi onaydan önce görün.</p><span class="plus">+</span></div>
+      <div class="svc reveal"><span class="n">02</span><h3>Anahtar teslim uygulama</h3><p>İnşaat, mekanik, elektrik ve ince işler; tüm saha tek elden, tek sorumlulukla.</p><span class="plus">+</span></div>
+      <div class="svc reveal"><span class="n">03</span><h3>Cihaz kurulumu &amp; entegrasyon</h3><p>Ünite, röntgen, tomografi ve kompresör altyapısı baştan planlanır, eksiksiz kurulur.</p><span class="plus">+</span></div>
+      <div class="svc reveal"><span class="n">04</span><h3>Ruhsat &amp; resmi süreçler</h3><p>İl Sağlık Müdürlüğü, belediye ve itfaiye süreçlerinde mevzuata uygun proje ve takip.</p><span class="plus">+</span></div>
+      <div class="svc reveal"><span class="n">05</span><h3>İç mekân &amp; mobilya</h3><p>Resepsiyon bankosu, klinik dolapları ve bekleme mobilyaları ölçüye özel üretilir.</p><span class="plus">+</span></div>
+      <div class="svc reveal"><span class="n">06</span><h3>Proje takibi &amp; ödeme kolaylığı</h3><p>Net iş programı, düzenli raporlama ve projeye göre esnek, kademeli ödeme seçenekleri.</p><span class="plus">+</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Neden uzman bir ekip</div>
+        <h2 class="reveal">Klinik detayı <em>bilmeyen</em> tasarım, size pahalıya mal olur.</h2>
+      </div>
+      <p class="reveal" data-delay="1">Sonradan kırılan duvarlar, yetmeyen prizler, ünitenin yanlış yöne bakması... Diş kliniklerine odaklanmak, bu hataların baştan hiç yaşanmaması demek.</p>
+    </div>
+    <div class="why-grid">
+      <div class="card reveal">
+        <svg viewBox="0 0 56 56"><path d="M8 28 h14 l6 -12 l6 24 l6 -12 h8"/><circle class="acc" cx="28" cy="28" r="24"/></svg>
+        <h3>Hijyen akışı</h3><p>Kirli ve temiz alanların kesişmediği, denetimlerden rahat geçen planlama.</p>
+      </div>
+      <div class="card reveal" data-delay="1">
+        <svg viewBox="0 0 56 56"><circle cx="28" cy="16" r="6"/><path d="M16 46 q12 -22 24 0"/><path class="acc" d="M6 28 a22 22 0 0 1 44 0"/></svg>
+        <h3>Hekim ergonomisi</h3><p>Gün boyu doğru pozisyonda çalışmanızı sağlayan ünite ve dolap yerleşimi.</p>
+      </div>
+      <div class="card reveal" data-delay="2">
+        <svg viewBox="0 0 56 56"><path d="M28 6 v8 M28 42 v8 M6 28 h8 M42 28 h8"/><circle class="acc" cx="28" cy="28" r="10"/></svg>
+        <h3>Işık &amp; renk</h3><p>Diş rengini doğru gösteren aydınlatma, hastayı sakinleştiren renk paleti.</p>
+      </div>
+      <div class="card reveal" data-delay="3">
+        <svg viewBox="0 0 56 56"><rect x="8" y="14" width="40" height="30" rx="2"/><path class="acc" d="M8 22 h40 M20 14 v-6 M36 14 v-6"/></svg>
+        <h3>Takvime sadakat</h3><p>Kira öderken boş bekleyen klinik olmaz; net iş programı ve teslim tarihi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap impact-grid">
+    <div class="quote-block reveal">
+      <div class="eyebrow">Mekânın etkisi</div>
+      <blockquote style="margin-top:2rem">Hasta, hekimini tanımadan önce kliniğini tanır.</blockquote>
+      <div class="sig">Elora Dent Mimarlık</div>
+    </div>
+    <ul class="impact-list">
+      <li class="reveal"><span class="k">01</span><div><b>Güven ilk bakışta kurulur</b><p>Özenli bir iç mekân, tedavinin de özenli olacağı mesajını verir. Hasta kararını daha kolay verir.</p></div></li>
+      <li class="reveal"><span class="k">02</span><div><b>Fiyat algısını yükseltir</b><p>Prestijli bir ortam, estetik ve implant tedavilerinde hak ettiğiniz ücreti savunmanızı kolaylaştırır.</p></div></li>
+      <li class="reveal"><span class="k">03</span><div><b>Ekibiniz daha verimli çalışır</b><p>Kısalan yürüme mesafeleri ve doğru depolama, günde daha fazla hastaya daha az yorgunlukla bakmak demektir.</p></div></li>
+      <li class="reveal"><span class="k">04</span><div><b>Kendiliğinden paylaşılır</b><p>Fotoğraflanmaya değer bir klinik, hastalarınızın sosyal medyasında ücretsiz reklamınız olur.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="projects" id="projeler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Tasarım dili</div>
+        <h2 class="reveal">Sıcak, sakin, <em>güven veren</em> klinikler.</h2>
+      </div>
+      <p class="reveal" data-delay="1">Krem tonlar, adaçayı yeşili ahşap, pirinç detaylar ve gizli ışıklarla klinik soğukluğunu kıran mekânlar. Her oda, hekimin çalışma biçimine göre yeniden düşünülür.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="proj-rail" id="rail"></div>
+    <div class="rail-ctrl">
+      <button id="prev" aria-label="Önceki">←</button>
+      <div class="rail-progress"><i id="railBar"></i></div>
+      <button id="next" aria-label="Sonraki">→</button>
+    </div>
+    <div class="locations">
+      <div class="eyebrow">Proje yaptığımız yerlerden</div>
+      <ul>
+        <li class="reveal">Gemlik</li><li class="reveal">Yalova</li><li class="reveal">Millet</li><li class="reveal">Lotus Plaza</li>
+        <li class="reveal">Panayır</li><li class="reveal">Kartal</li><li class="reveal">Gebze</li><li class="reveal">İpekyolu Showroom</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="surec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Süreç</div>
+        <h2 class="reveal">Beş adımda <em>sizin</em> kliniğiniz.</h2>
+      </div>
+      <p class="reveal" data-delay="1">Her aşamada neyin, ne zaman ve ne kadara yapılacağını önceden bilirsiniz. Sürpriz yok.</p>
+    </div>
+    <div class="steps" id="steps">
+      <i class="bar"></i>
+      <div class="step reveal"><div class="dot">01</div><h3>Keşif</h3><p>Mekânı ölçüyor, çalışma biçiminizi ve hedeflerinizi dinliyoruz.</p></div>
+      <div class="step reveal" data-delay="1"><div class="dot">02</div><h3>Konsept</h3><p>Yerleşim planı ve 3B görsellerle kliniğinizi birlikte şekillendiriyoruz.</p></div>
+      <div class="step reveal" data-delay="2"><div class="dot">03</div><h3>Proje</h3><p>Teknik çizimler, malzeme listesi ve net bütçe.</p></div>
+      <div class="step reveal" data-delay="3"><div class="dot">04</div><h3>Uygulama</h3><p>Şantiye, üretim ve montaj; düzenli ilerleme raporlarıyla.</p></div>
+      <div class="step reveal" data-delay="3"><div class="dot">05</div><h3>Teslim</h3><p>Hasta kabule hazır, anahtar teslim kliniğiniz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="showroom">
+  <div class="show-inner">
+    <div class="show-visual">
+      <img class="parallax-img" src="images/5-materials.jpg" alt="Traverten, adaçayı yeşili ahşap, pirinç ve sıva malzeme numuneleri" loading="lazy">
+    </div>
+    <div class="show-text">
+      <div class="eyebrow">Showroom · İpekyolu</div>
+      <h2 class="reveal">Malzemeye <em>dokunun</em>, ışığı görün.</h2>
+      <p class="reveal" data-delay="1">Zemin kaplamalarından klinik dolap kapaklarına, aydınlatmadan ünite yerleşimine kadar seçenekleri showroomumuzda birebir inceleyin. Kararı katalogdan değil, gerçek malzemeden verin.</p>
+      <a href="#iletisim" class="btn reveal" data-delay="2" data-hover style="justify-self:start;width:max-content">Ziyaret planlayın <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="wrap">
+    <div class="eyebrow" style="color:rgba(245,240,231,.64)">İletişim</div>
+    <h2 class="reveal" style="margin-top:1.6rem">Yeni kliniğiniz<br><em>bir mesaj</em> uzakta.</h2>
+    <div class="contact-grid">
+      <form class="form" id="form" novalidate>
+        <div class="form-row">
+          <div class="field"><input id="f-name" placeholder=" " required maxlength="80" autocomplete="name"><label for="f-name">Adınız</label></div>
+          <div class="field"><input id="f-city" placeholder=" " maxlength="60"><label for="f-city">Şehir / ilçe</label></div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <select id="f-type"><option>Yeni klinik açılışı</option><option>Mevcut klinik yenileme</option><option>Ağız ve diş sağlığı merkezi</option><option>Sadece konsept / 3B tasarım</option></select>
+            <label for="f-type">Proje tipi</label>
+          </div>
+          <div class="field"><input id="f-size" placeholder=" " maxlength="20" inputmode="numeric"><label for="f-size">Yaklaşık alan (m²)</label></div>
+        </div>
+        <div class="field"><textarea id="f-msg" placeholder=" " maxlength="600"></textarea><label for="f-msg">Kısaca projenizden bahsedin</label></div>
+        <button class="btn" type="submit" data-hover>WhatsApp ile gönder <span class="arr">→</span></button>
+        <p class="note">Form bilgileriniz hiçbir sunucuya kaydedilmez; doğrudan WhatsApp'ta mesaj olarak açılır.</p>
+      </form>
+      <ul class="info-list">
+        <li class="reveal"><small>Telefon</small><a href="tel:+905305961528">0530 596 15 28</a></li>
+        <li class="reveal" data-delay="1"><small>Instagram</small><a href="https://www.instagram.com/eloradentmimarlik/" target="_blank" rel="noopener">@eloradentmimarlik</a></li>
+        <li class="reveal" data-delay="2"><small>Showroom</small><span>İpekyolu</span></li>
+        <li class="reveal" data-delay="3"><small>Hizmet bölgesi</small><span>Türkiye geneli</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Elora Dent Mimarlık</span>
+    <span>Fonksiyonel · Estetik · Sürdürülebilir</span>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/905305961528" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.1.1.7-.1 1.4z"/></svg>
+</a>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // loader
+  addEventListener('load', () => {
+    setTimeout(() => { $('#loader').classList.add('done'); document.body.classList.add('ready'); }, reduce ? 0 : 1300);
+  });
+
+  // nav + progress + wa
+  const nav = $('#nav'), prog = $('#progress'), wa = $('#wa');
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 40);
+    prog.style.width = (y / h * 100) + '%';
+    wa.classList.toggle('show', y > innerHeight * .6);
+    if (!reduce) {
+      const hi = $('.hero-img img'); if (hi && y < innerHeight * 1.2) hi.style.setProperty('--py', (y * .12) + 'px');
+      const sv = $('.show-visual img');
+      if (sv) { const r = sv.parentElement.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) sv.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -.08}px)`; }
+    }
+    manifestoWords();
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  $('#menuToggle').addEventListener('click', () => nav.classList.toggle('open'));
+  $$('.nav ul a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // reveals
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal, #steps').forEach(el => io.observe(el));
+
+  // manifesto word-by-word light up
+  const man = $('#manifesto');
+  const wrapWords = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t.trim()) { frag.appendChild(document.createTextNode(t)); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) wrapWords(n);
+    });
+  };
+  wrapWords(man);
+  const words = $$('.w', man);
+  function manifestoWords() {
+    const r = man.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35)));
+    const n = Math.round(p * words.length * 1.1);
+    words.forEach((w, i) => w.classList.toggle('on', i < n || reduce));
+  }
+
+  // plan interactivity
+  const info = $('#planInfo');
+  $$('.zone').forEach(z => {
+    const show = () => {
+      $$('.zone').forEach(o => o.classList.remove('active')); z.classList.add('active');
+      $('b', info).textContent = z.dataset.title; $('span', info).textContent = z.dataset.text; info.classList.add('show');
+    };
+    z.addEventListener('mouseenter', show); z.addEventListener('click', show);
+    z.addEventListener('mouseleave', () => { z.classList.remove('active'); info.classList.remove('show'); });
+  });
+
+  // gallery
+  const rooms = [
+    ['2-treatment', 'Tedavi odası', 'Ergonomi + ışık'],
+    ['3-lounge', 'Bekleme salonu', 'Hasta konforu'],
+    ['4-corridor', 'Klinik koridoru', 'Mahremiyet'],
+    ['7-consult', 'Hekim odası', 'Güven'],
+    ['6-sterilization', 'Sterilizasyon', 'Hijyen akışı'],
+    ['1-reception', 'Karşılama', 'İlk izlenim']
+  ];
+  const rail = $('#rail');
+  rail.innerHTML = rooms.map(([f, t, k]) => `
+    <article class="proj">
+      <div class="proj-img"><div class="art"><img src="images/${f}.jpg" alt="${t}" loading="lazy" draggable="false"></div><span class="badge">${k}</span></div>
+      <div class="proj-meta"><h3>${t}</h3><span>Konsept</span></div>
+    </article>`).join('');
+  const bar = $('#railBar');
+  const upd = () => { const m = rail.scrollWidth - rail.clientWidth; bar.style.width = (20 + 80 * (m ? rail.scrollLeft / m : 0)) + '%'; };
+  rail.addEventListener('scroll', upd, { passive: true });
+  const step = () => rail.querySelector('.proj').offsetWidth + 24;
+  $('#next').onclick = () => rail.scrollBy({ left: step(), behavior: 'smooth' });
+  $('#prev').onclick = () => rail.scrollBy({ left: -step(), behavior: 'smooth' });
+  let down = false, sx = 0, sl = 0;
+  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('drag'); });
+  addEventListener('pointerup', () => { down = false; rail.classList.remove('drag'); });
+  addEventListener('pointermove', e => { if (down) rail.scrollLeft = sl - (e.clientX - sx); });
+
+  // cursor
+  const cur = $('#cursor');
+  if (matchMedia('(hover:hover)').matches) {
+    let x = 0, y = 0, cx = 0, cy = 0;
+    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; });
+    (function loop() { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+    $$('a,button,[data-hover],.proj,.zone').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('big'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+  }
+
+  // form -> WhatsApp (no backend)
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim().slice(0, 600);
+    if (!v('#f-name')) { $('#f-name').focus(); return; }
+    const text = `Merhaba Elora Dent Mimarlık,\nAdım: ${v('#f-name')}\nŞehir: ${v('#f-city') || '-'}\nProje: ${v('#f-type')}\nAlan: ${v('#f-size') || '-'} m²\n\n${v('#f-msg')}`;
+    window.open('https://wa.me/905305961528?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+
+  $('#yr').textContent = new Date().getFullYear();
+  onScroll();
+})();
+</script>
+</body>
+</html>
